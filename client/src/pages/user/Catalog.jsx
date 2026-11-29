@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import ComicCard from '../../components/ComicCard.jsx';
 import FilterBar from '../../components/FilterBar.jsx';
+import RecentPanel from '../../components/RecentPanel.jsx';
 
 // Filters live in the URL (?q=&genre=&category=), so the header search and links can set them.
 export default function Catalog() {
@@ -40,7 +41,9 @@ export default function Catalog() {
   return (
     // min-h keeps the filter column's border running to the bottom of the screen (81px = header).
     <div className="flex flex-col md:min-h-[calc(100vh-81px)] md:flex-row">
-      <FilterBar genres={genres} categories={categories} value={{ genre, category }} onChange={setFilter} />
+      <FilterBar genres={genres} categories={categories} value={{ genre, category }} onChange={setFilter}>
+        <RecentPanel />
+      </FilterBar>
       <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-8 sm:px-10">
         <div>
           <h1 className="text-[34px] font-extrabold tracking-[-1px]">The Stack</h1>

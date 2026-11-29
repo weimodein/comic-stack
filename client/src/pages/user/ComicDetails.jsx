@@ -3,11 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import StackBadge from '../../components/StackBadge.jsx';
 import { coverColor } from '../../components/ComicCard.jsx';
+import { useStacks } from '../../context/StackContext.jsx';
 
 export default function ComicDetails() {
   const { id } = useParams();
   const [comic, setComic] = useState(null);
   const [error, setError] = useState('');
+  const { recent, pile } = useStacks();
 
   useEffect(() => {
     let current = true;
@@ -18,6 +20,13 @@ export default function ComicDetails() {
       .catch((err) => current && setError(err.status === 404 ? 'Comic not found' : "Couldn't load this comic."));
     return () => { current = false; };
   }, [id]);
+
+  // A successful view goes on top of Recently viewed.
+  useEffect(() => {
+    if (comic) recent.view(comic);
+  }, [comic]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const inPile = comic && pile.has(comic.id);
 
   const fields = comic && [
     ['Author', comic.author],
@@ -44,6 +53,14 @@ export default function ComicDetails() {
           <div className="flex-1">
             <h1 className="text-[34px] leading-tight font-extrabold tracking-[-1px]">{comic.title}</h1>
             <p className="mt-1 text-[15px] text-muted">by {comic.author}</p>
+            <button
+              type="button"
+              onClick={() => pile.add(comic)}
+              disabled={inPile}
+              className="mt-5 h-11 rounded-[10px] bg-accent px-5 text-sm font-bold text-bg disabled:bg-surface disabled:text-muted"
+            >
+              {inPile ? 'In your reading pile' : 'Add to reading pile'}
+            </button>
             <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-3 border-t border-border pt-6">
               {fields.map(([k, v]) => (
                 <div key={k} className="contents">

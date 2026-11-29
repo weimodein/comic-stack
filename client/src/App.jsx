@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import NavButtons from './components/NavButtons.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
+import { useStacks } from './context/StackContext.jsx';
 import Catalog from './pages/user/Catalog.jsx';
 import ComicDetails from './pages/user/ComicDetails.jsx';
 import ReadingPile from './pages/user/ReadingPile.jsx';
@@ -42,19 +44,26 @@ function SearchBox() {
 }
 
 export default function App() {
+  const { pile } = useStacks();
   return (
     <div className="min-h-screen">
       <header className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-[18px] sm:flex-nowrap sm:gap-5 sm:px-10">
-        <Link to="/" className="mr-auto text-xl font-extrabold tracking-[-0.5px] sm:mr-0">
+        <Link to="/" className="text-xl font-extrabold tracking-[-0.5px]">
           Stacks<span className="text-accent">.</span>
         </Link>
+        <div className="mr-auto sm:mr-0">
+          <NavButtons />
+        </div>
         <SearchBox />
         <ThemeToggle />
         <Link
           to="/pile"
-          className="flex h-11 shrink-0 items-center rounded-[10px] bg-text px-4 text-sm font-bold text-bg"
+          className="flex h-11 shrink-0 items-center gap-2 rounded-[10px] bg-text px-4 text-sm font-bold text-bg"
         >
           Reading pile
+          {pile.size > 0 && (
+            <span className="rounded-[6px] bg-bg px-1.5 py-px text-xs font-extrabold text-text">{pile.size}</span>
+          )}
         </Link>
       </header>
       <Routes>

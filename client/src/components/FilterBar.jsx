@@ -2,7 +2,8 @@ const label = 'text-xs font-bold tracking-[1px] text-muted';
 
 // Left column: genre list + category select, both in stack order (top first).
 // value = { genre, category } as id strings ('' = all); onChange(key, id).
-export default function FilterBar({ genres, categories, value, onChange }) {
+// children render under the category select (the Recently viewed panel).
+export default function FilterBar({ genres, categories, value, onChange, children }) {
   const genreButton = (id, name) => {
     const selected = value.genre === id;
     return (
@@ -43,6 +44,7 @@ export default function FilterBar({ genres, categories, value, onChange }) {
           ))}
         </select>
       </label>
+      {children}
     </aside>
   );
 }
