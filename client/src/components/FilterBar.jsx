@@ -1,11 +1,9 @@
 const label = 'text-xs font-bold tracking-[1px] text-muted';
 
-// Left column: genre list + category select, both in stack order (top first).
-// value = { genre, category } as id strings ('' = all); onChange(key, id).
-// children render under the category select (the Recently viewed panel).
-export default function FilterBar({ genres, categories, value, onChange, children }) {
+// Left column: the genre list in stack order (top first). value = genre id string ('' = all).
+export default function FilterBar({ genres, value, onChange }) {
   const genreButton = (id, name) => {
-    const selected = value.genre === id;
+    const selected = value === id;
     return (
       <li key={id || 'all'}>
         <button
@@ -23,7 +21,7 @@ export default function FilterBar({ genres, categories, value, onChange, childre
   };
 
   return (
-    <aside className="flex flex-col gap-7 border-border px-4 pt-6 sm:px-10 md:w-[250px] md:shrink-0 md:overflow-y-auto md:border-r md:py-8 md:pr-6">
+    <aside className="border-border px-4 pt-6 sm:px-10 md:w-[250px] md:shrink-0 md:overflow-y-auto md:border-r md:py-8 md:pr-6">
       <div className="flex flex-col gap-1.5">
         <div className={label}>GENRE</div>
         <ul className="flex flex-wrap gap-1 md:flex-col">
@@ -31,20 +29,25 @@ export default function FilterBar({ genres, categories, value, onChange, childre
           {genres.map((g) => genreButton(String(g.id), g.name))}
         </ul>
       </div>
-      <label className={`flex flex-col gap-1.5 ${label}`}>
-        CATEGORY
-        <select
-          value={value.category}
-          onChange={(e) => onChange('category', e.target.value)}
-          className="h-11 rounded-[10px] border border-border bg-bg px-2.5 text-sm font-semibold tracking-normal text-text"
-        >
-          <option value="">All categories</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>{c.name}</option>
-          ))}
-        </select>
-      </label>
-      {children}
     </aside>
+  );
+}
+
+// Category dropdown, in stack order (top first). Sits beside the catalog heading.
+export function CategorySelect({ categories, value, onChange }) {
+  return (
+    <label className={`flex w-full flex-col gap-1.5 sm:w-56 ${label}`}>
+      CATEGORY
+      <select
+        value={value}
+        onChange={(e) => onChange('category', e.target.value)}
+        className="h-11 rounded-[10px] border border-border bg-bg px-2.5 text-sm font-semibold tracking-normal text-text"
+      >
+        <option value="">All categories</option>
+        {categories.map((c) => (
+          <option key={c.id} value={c.id}>{c.name}</option>
+        ))}
+      </select>
+    </label>
   );
 }
