@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { adminApi, api } from '../../api/client.js';
 import StackBadge from '../../components/StackBadge.jsx';
+import StepList from '../../components/StepList.jsx';
 import { input } from './Login.jsx';
 
 const button = 'h-10 rounded-[10px] px-4 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40';
@@ -71,6 +72,7 @@ export default function ManageList() {
   const [options, setOptions] = useState({ genres: [], categories: [] });
   const [form, setForm] = useState(null); // null | { mode: 'push' } | { mode: 'edit', item }
   const [message, setMessage] = useState(null); // { tone: 'ok' | 'warn' | 'error', text }
+  const [steps, setSteps] = useState(null); // steps of the last temp-stack remove/edit (M6)
 
   const fail = (err) => {
     if (err.status === 401) return navigate('/admin/login', { replace: true });
@@ -83,6 +85,7 @@ export default function ManageList() {
     if (!config) return;
     setForm(null);
     setMessage(null);
+    setSteps(null);
     setItems([]);
     load();
     if (kind === 'comics') {
@@ -102,6 +105,7 @@ export default function ManageList() {
     try {
       const res = await call();
       setForm(null);
+      setSteps(res.steps ?? null);
       setMessage(res.warning ? { tone: 'warn', text: `${okText} Warning: ${res.warning}.` } : { tone: 'ok', text: okText });
       await load();
     } catch (err) {
@@ -154,28 +158,31 @@ export default function ManageList() {
         />
       )}
 
-      <ol className="mt-6 flex flex-col gap-2">
-        {items.map((item, i) => (
-          <li key={item.id} className="flex items-center gap-4 rounded-[10px] border border-border p-3">
-            <StackBadge position={i + 1} className="shrink-0 bg-surface" />
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-[15px] font-bold">
-                {config.label(item)}
-                {kind === 'admins' && item.id === me.id && <span className="ml-2 text-xs font-bold text-muted">(you)</span>}
+      <div className={`mt-6 grid items-start gap-6 ${steps ? 'lg:grid-cols-[1fr_320px]' : ''}`}>
+        <ol className="flex min-w-0 flex-col gap-2">
+          {items.map((item, i) => (
+            <li key={item.id} className="flex items-center gap-4 rounded-[10px] border border-border p-3">
+              <StackBadge position={i + 1} className="shrink-0 bg-surface" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-[15px] font-bold">
+                  {config.label(item)}
+                  {kind === 'admins' && item.id === me.id && <span className="ml-2 text-xs font-bold text-muted">(you)</span>}
+                </div>
+                {config.sub && <div className="truncate text-[13px] text-muted">{config.sub(item, names)}</div>}
               </div>
-              {config.sub && <div className="truncate text-[13px] text-muted">{config.sub(item, names)}</div>}
-            </div>
-            {!config.noEdit && (
-              <button type="button" onClick={() => { setForm({ mode: 'edit', item }); setMessage(null); }} className={`${button} bg-surface`}>
-                Edit
+              {!config.noEdit && (
+                <button type="button" onClick={() => { setForm({ mode: 'edit', item }); setMessage(null); }} className={`${button} bg-surface`}>
+                  Edit
+                </button>
+              )}
+              <button type="button" onClick={() => remove(item)} className={`${button} bg-surface text-danger`}>
+                Remove
               </button>
-            )}
-            <button type="button" onClick={() => remove(item)} className={`${button} bg-surface text-danger`}>
-              Remove
-            </button>
-          </li>
-        ))}
-      </ol>
+            </li>
+          ))}
+        </ol>
+        {steps && <StepList steps={steps} onClose={() => setSteps(null)} />}
+      </div>
     </main>
   );
 }

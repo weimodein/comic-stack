@@ -12,7 +12,7 @@
 
 ## Done when
 - [x] T-08 view 1, 2, 3, 1 → recent shows 1, 3, 2
-- [ ] T-09 view 11 comics → only the latest 10
+- [x] T-09 view 11 comics → only the latest 10
 - [x] T-10 Catalog → Details → Pile, Back ×2, Forward ×1 → Details
 - [x] T-11 pile P, Q; Read next → opens Q; pile has P
 
@@ -24,4 +24,4 @@ No sync across tabs or devices; no user accounts; no tests for the hook beyond t
 - `stackOps.js` copied byte for byte to `client/src/services/` (keeps its `../ds/Stack.js` import).
 - Back/Forward: `useNavStack` watches location changes. A push navigation is a visit; a replace (search typing) isn't. The browser's own back button also counts as a visit.
 - Over the limit of 10, the bottom (oldest) item is removed with `removeById`.
-- T-09 not run: seed has only 10 comics and no add-comic API until M5, so 11 distinct views are impossible. Retest after M5.
+- T-09 retested after M5 with a temporary 11th comic: the panel kept the latest 10 and dropped Akira (first viewed). The temporary comic was popped afterwards.

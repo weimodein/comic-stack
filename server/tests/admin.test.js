@@ -144,3 +144,13 @@ test('unknown id → 404; bad input → 400; duplicate genre name → 409', asyn
   assert.equal(dup.body.error, 'Already exists');
   assert.equal(stacks.genres.peek().name, 'Romance');
 });
+
+test('removing a genre that comics use → 409, stack unchanged', async () => {
+  const call = await loggedIn();
+  const before = stacks.genres.toArray().map((g) => g.id);
+  const used = stacks.comics.peek().genre_id;
+  const res = await call('DELETE', `/admin/genres/${used}`);
+  assert.equal(res.status, 409);
+  assert.equal(res.body.error, 'In use by comics');
+  assert.deepEqual(stacks.genres.toArray().map((g) => g.id), before);
+});
