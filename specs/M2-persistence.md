@@ -1,6 +1,6 @@
 # M2 — SQLite persistence
 
-**Tier:** Full · **Time box:** 40 min · **Status:** Next · **Spec:** SPEC §4, §11 (Consistency)
+**Tier:** Full · **Time box:** 40 min · **Status:** Done · **Spec:** SPEC §4, §11 (Consistency)
 
 ## Goal
 The four server stacks survive a restart. SQLite only stores them; the stacks are the working copy.
@@ -22,16 +22,21 @@ The four server stacks survive a restart. SQLite only stores them; the stacks ar
 - Plain SQL with `?` placeholders. No ORM, no migrations.
 
 ## Edge cases (tests first)
-- [ ] Empty tables → empty stacks, no error
-- [ ] Save then load → identical `toArray()` (T-07)
-- [ ] Remove mid-stack, save, load → positions 1…n, no gaps, removed row deleted
-- [ ] Failed save → stack equals the snapshot
+- [x] Empty tables → empty stacks, no error
+- [x] Save then load → identical `toArray()` (T-07)
+- [x] Remove mid-stack, save, load → positions 1…n, no gaps, removed row deleted
+- [x] Failed save → stack equals the snapshot
 
 ## Acceptance
-- [ ] T-07 restart the server → all four stacks reload in the same order
+- [x] T-07 restart the server → all four stacks reload in the same order
 
 ## Skip
 No connection pooling, no WAL tuning, no backups, no repository classes.
 
 ## Notes
 - `node:sqlite` prints an "ExperimentalWarning" on Node 22. It's harmless; `NODE_NO_WARNINGS=1` hides it.
+- `stackStore.change(name, fn)` wraps every change: snapshot (copies) → fn → save; on any error the stack is rebuilt from the snapshot. Returns fn's result (M5 needs `{ removed, steps }`).
+- `saveStack` puts new ids on items only after COMMIT, so a failed save leaves no fake ids.
+- Read stacks as `stacks[name]` every time; a failed change replaces the stack object.
+- Deleting a genre/category that comics still use fails on the foreign key → rollback + restore. The friendly in-use check is still cut (A-09).
+- `init(db, { username, password })` takes the seed admin as an argument; `server.js` passes `SEED_ADMIN_*`.

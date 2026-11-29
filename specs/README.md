@@ -20,8 +20,8 @@ Rule of thumb: logic you'd lose marks for → Full. UI you can see is right → 
 | --- | --- | --- | --- | --- | --- |
 | M0 | [Setup](M0-setup.md) | Checklist | — | App shell shows "API: ok" | Done |
 | M1 | [Stack core](M1-stack-core.md) | Full | — | T-01, T-02, T-04, T-05, T-06 | Done |
-| M2 | [SQLite persistence](M2-persistence.md) | Full | 40 min | T-07 | Next |
-| M3 | [Public API + catalog](M3-catalog.md) | Light | 50 min | T-15 | |
+| M2 | [SQLite persistence](M2-persistence.md) | Full | 40 min | T-07 | Done |
+| M3 | [Public API + catalog](M3-catalog.md) | Light | 50 min | T-15 | Next |
 | M4 | [Client stacks](M4-client-stacks.md) | Light | 40 min | T-08 – T-11 | |
 | M5 | [Admin](M5-admin.md) | Full (auth, guards) + Light (pages) | 70 min | T-03, T-13, T-14 | |
 | M6 | [Visualizer step list](M6-visualizer.md) | Light | 15 min | 7 steps for #4 of 8 | |
