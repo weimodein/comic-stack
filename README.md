@@ -1,21 +1,18 @@
 # CBIS — Comic Books Information System
 
 A comic catalog where comics, genres, categories and admin accounts each live in a hand-built
-LIFO stack. Built with Node.js + Express + MySQL and React + Vite + Tailwind.
+LIFO stack. Built with Node.js + Express + SQLite and React + Vite + Tailwind.
 
 - Spec: `docs/SPEC.md` · Milestones: `specs/README.md` · Rules for Claude: `CLAUDE.md`
 
 ## Run it
 
-Requires Node.js 22+ and MySQL 8.
+Requires Node.js 22+ only. SQLite is built in; `server/cbis.db` is created on first start.
 
 ```
-# database
-mysql -u root -p < server/db/schema.sql
-
 # API (http://localhost:3000)
 cd server
-cp .env.example .env      # fill in DB_PASSWORD, SESSION_SECRET, SEED_ADMIN_PASSWORD
+cp .env.example .env      # set SESSION_SECRET and SEED_ADMIN_PASSWORD
 npm install
 npm test                  # stack + stackOps unit tests
 npm run dev

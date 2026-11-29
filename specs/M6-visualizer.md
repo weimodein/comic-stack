@@ -1,17 +1,13 @@
-# M6 — Dashboard + stack visualizer
+# M6 — Visualizer step list
 
-**Tier:** Light · **Spec:** SPEC §6 (A-02, A-12), admin mockups
+**Tier:** Light · **Time box:** 15 min · **Spec:** SPEC §6 (A-12, simplified)
 
 ## Build
-- [ ] `GET /api/admin/stats` → size + `peek()` of each stack
-- [ ] Dashboard: 4 stack cards, comicStack top 5, genres and categories top-first
-- [ ] `StackVisualizer`: takes the `steps` array from a remove/edit response and replays it
-  as two columns (main stack, temp stack) with Prev / Next / Play all
-- [ ] Shown in the Manage comics side panel after a mid-stack remove or edit
+- [ ] After a remove or edit below the top, show the response's `steps` as a numbered list in a side panel
+  ("1. pop D → temp", …), the removed/edited step highlighted
 
 ## Done when
-- [ ] Removing #4 of 8 shows 7 steps: 3 pops to temp, 1 removed, 3 pushes back
-- [ ] The final state matches the table
+- [ ] Removing #4 of 8 lists 7 steps: 3 pops to temp, 1 removed, 3 pushes back
 
 ## Skip
-No animation library; CSS transitions at most. Visualizer is for comics only unless time allows.
+No Prev / Next / Play controls, no animation, no two-column stack drawing (the admin mockup shows the later, full version).
