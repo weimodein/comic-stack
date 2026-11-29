@@ -1,4 +1,4 @@
-# CBIS — Comic Books Information System
+# ComicStacks — Comic Books Information System (CBIS)
 
 A comic catalog where comics, genres, categories and admin accounts each live in a hand-built
 LIFO stack. Built with Node.js + Express + SQLite and React + Vite + Tailwind.

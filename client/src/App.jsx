@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import AdminRoute from './components/AdminRoute.jsx';
-import NavButtons from './components/NavButtons.jsx';
+import Logo, { brandCell } from './components/Logo.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 import { useStacks } from './context/StackContext.jsx';
 import Catalog from './pages/user/Catalog.jsx';
@@ -46,17 +46,14 @@ function SearchBox() {
   );
 }
 
-// User header: Back/Forward, search, theme, reading pile. Admin pages use AdminHeader instead.
+// User header: logo, search, theme, reading pile. Admin pages use AdminHeader instead.
 function UserHeader() {
   const { pile } = useStacks();
   return (
     <header className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-[18px] sm:flex-nowrap sm:gap-5 sm:px-10">
-      <Link to="/" className="text-xl font-extrabold tracking-[-0.5px]">
-        Stacks<span className="text-accent">.</span>
+      <Link to="/" className={`mr-auto sm:mr-0 ${brandCell}`}>
+        <Logo />
       </Link>
-      <div className="mr-auto sm:mr-0">
-        <NavButtons />
-      </div>
       <SearchBox />
       <ThemeToggle />
       <Link
