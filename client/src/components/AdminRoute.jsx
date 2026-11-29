@@ -24,8 +24,10 @@ export default function AdminRoute() {
   return (
     <>
       <AdminHeader me={me} onLogout={logout} />
-      <div className="mx-auto max-w-5xl px-4 sm:px-10">
-        <Outlet context={{ me }} />
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto max-w-5xl px-4 sm:px-10">
+          <Outlet context={{ me }} />
+        </div>
       </div>
     </>
   );

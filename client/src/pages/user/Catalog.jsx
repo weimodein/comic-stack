@@ -39,12 +39,13 @@ export default function Catalog() {
   const filtered = q || genre || category;
 
   return (
-    // min-h keeps the filter column's border running to the bottom of the screen (81px = header).
-    <div className="flex flex-col md:min-h-[calc(100vh-81px)] md:flex-row">
+    // Desktop: fills the space under the header; the filter column and the comic grid scroll on their own.
+    // Phone: one column that scrolls with the page.
+    <div className="flex flex-col md:h-full md:flex-row">
       <FilterBar genres={genres} categories={categories} value={{ genre, category }} onChange={setFilter}>
         <RecentPanel />
       </FilterBar>
-      <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-8 sm:px-10">
+      <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-8 sm:px-10 md:overflow-y-auto">
         <div>
           <h1 className="text-[34px] font-extrabold tracking-[-1px]">The Stack</h1>
           <p className="mt-1 text-[15px] text-muted">

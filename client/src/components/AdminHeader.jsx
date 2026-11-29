@@ -8,7 +8,7 @@ const plain = 'flex h-11 shrink-0 items-center rounded-[10px] px-3 text-sm font-
 // Header for /admin pages. Without `me` (login page) it shows only the brand, theme and a link to the site.
 export default function AdminHeader({ me, onLogout }) {
   return (
-    <header className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-[18px] sm:flex-nowrap sm:gap-4 sm:px-10">
+    <header className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-4 py-[18px] sm:flex-nowrap sm:gap-4 sm:px-10">
       <Link to={me ? '/admin/comics' : '/admin/login'} className={brandCell}>
         <Logo />
       </Link>

@@ -28,7 +28,8 @@ export default function Login() {
   return (
     <>
       <AdminHeader />
-      <main className="mx-auto max-w-sm px-4 py-16">
+      <main className="min-h-0 w-full flex-1 overflow-y-auto">
+        <div className="mx-auto max-w-sm px-4 py-16">
         <h1 className="text-[28px] font-extrabold tracking-[-1px]">Admin login</h1>
         <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
           <label className="text-sm font-bold">
@@ -44,6 +45,7 @@ export default function Login() {
             {busy ? 'Logging in…' : 'Log in'}
           </button>
         </form>
+        </div>
       </main>
     </>
   );

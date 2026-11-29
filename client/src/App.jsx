@@ -50,7 +50,7 @@ function SearchBox() {
 function UserHeader() {
   const { pile } = useStacks();
   return (
-    <header className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-[18px] sm:flex-nowrap sm:gap-5 sm:px-10">
+    <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-border px-4 py-[18px] sm:flex-nowrap sm:gap-5 sm:px-10">
       <Link to="/" className={`mr-auto sm:mr-0 ${brandCell}`}>
         <Logo />
       </Link>
@@ -71,19 +71,24 @@ function UserHeader() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const admin = pathname.startsWith('/admin');
   return (
-    <div className="min-h-screen">
-      {!pathname.startsWith('/admin') && <UserHeader />}
-      <Routes>
-        <Route path="/" element={<Catalog />} />
-        <Route path="/comics/:id" element={<ComicDetails />} />
-        <Route path="/pile" element={<ReadingPile />} />
-        <Route path="/admin/login" element={<Login />} />
-        <Route path="/admin" element={<AdminRoute />}>
-          <Route index element={<Navigate to="comics" replace />} />
-          <Route path=":kind" element={<ManageList />} />
-        </Route>
-      </Routes>
+    // App shell: the header stays put and only the area under it scrolls. User pages scroll in this
+    // wrapper (the catalog splits it into two scroll areas on desktop); admin pages bring their own header.
+    <div className="flex h-dvh flex-col">
+      {!admin && <UserHeader />}
+      <div className={admin ? 'flex min-h-0 flex-1 flex-col' : 'min-h-0 flex-1 overflow-y-auto'}>
+        <Routes>
+          <Route path="/" element={<Catalog />} />
+          <Route path="/comics/:id" element={<ComicDetails />} />
+          <Route path="/pile" element={<ReadingPile />} />
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/admin" element={<AdminRoute />}>
+            <Route index element={<Navigate to="comics" replace />} />
+            <Route path=":kind" element={<ManageList />} />
+          </Route>
+        </Routes>
+      </div>
     </div>
   );
 }

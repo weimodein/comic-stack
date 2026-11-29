@@ -43,3 +43,28 @@
 body {
   @apply bg-bg text-text font-sans antialiased;
 }
+
+/* Scrollbars: a thin rounded thumb in the text color at low strength, no track, so they sit quietly
+   on both themes. Chromium/Safari use the ::-webkit-scrollbar rules; Firefox uses scrollbar-color. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent; /* inset the 4px pill from the edges */
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 18%, transparent) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--text) 35%, transparent);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text) 18%, transparent) transparent;
+  }
+}

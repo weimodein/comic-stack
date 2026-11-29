@@ -23,7 +23,7 @@ export default function FilterBar({ genres, categories, value, onChange, childre
   };
 
   return (
-    <aside className="flex flex-col gap-7 border-border px-4 pt-6 sm:px-10 md:w-[250px] md:shrink-0 md:border-r md:py-8 md:pr-6">
+    <aside className="flex flex-col gap-7 border-border px-4 pt-6 sm:px-10 md:w-[250px] md:shrink-0 md:overflow-y-auto md:border-r md:py-8 md:pr-6">
       <div className="flex flex-col gap-1.5">
         <div className={label}>GENRE</div>
         <ul className="flex flex-wrap gap-1 md:flex-col">
