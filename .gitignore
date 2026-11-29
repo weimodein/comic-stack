@@ -3,3 +3,4 @@ dist/
 .env
 server/*.db
 .DS_Store
+.playwright-mcp
