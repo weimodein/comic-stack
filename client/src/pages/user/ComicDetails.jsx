@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import StackBadge from '../../components/StackBadge.jsx';
-import { coverColor } from '../../components/ComicCard.jsx';
+import Cover from '../../components/Cover.jsx';
 import { useStacks } from '../../context/StackContext.jsx';
 
 export default function ComicDetails() {
@@ -44,12 +44,9 @@ export default function ComicDetails() {
 
       {comic && (
         <div className="mt-6 flex flex-col gap-8 md:flex-row">
-          <div
-            className="relative aspect-[3/4] w-full shrink-0 rounded-[10px] md:w-80"
-            style={{ background: coverColor(comic.id) }}
-          >
+          <Cover comic={comic} className="aspect-[2/3] w-full shrink-0 rounded-[10px] md:w-80">
             <StackBadge position={comic.position} className="absolute top-3 left-3" />
-          </div>
+          </Cover>
           <div className="flex-1">
             <h1 className="text-[34px] leading-tight font-extrabold tracking-[-1px]">{comic.title}</h1>
             <p className="mt-1 text-[15px] text-muted">by {comic.author}</p>

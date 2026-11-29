@@ -14,7 +14,8 @@ const KINDS = {
     fields: [
       ['title', 'Title', 'text'], ['author', 'Author', 'text'], ['publisher', 'Publisher', 'text'],
       ['release_year', 'Release year', 'number'], ['genre_id', 'Genre', 'genres'],
-      ['category_id', 'Category', 'categories'], ['description', 'Description', 'textarea'],
+      ['category_id', 'Category', 'categories'], ['cover', 'Cover image (JPG or PNG, max 2 MB)', 'file'],
+      ['description', 'Description', 'textarea'],
     ],
     label: (c) => c.title,
     sub: (c, names) => `${c.author} · ${names.genres.get(c.genre_id) ?? '?'} · ${names.categories.get(c.category_id) ?? '?'} · ${c.release_year}`,
@@ -30,7 +31,42 @@ const KINDS = {
 
 const empty = (fields) => Object.fromEntries(fields.map(([key]) => [key, '']));
 
-function ItemForm({ config, options, initial, onSubmit, onCancel, submitLabel }) {
+const MAX_COVER_BYTES = 2 * 1024 * 1024;
+
+// Cover picker: checks type and size here, then hands the file on as a data URL (sent in the JSON body).
+// Shows the new file, or the comic's current cover when editing.
+function CoverInput({ value, current, onChange }) {
+  const [error, setError] = useState('');
+  const preview = value || current;
+
+  const pick = (e) => {
+    const file = e.target.files[0];
+    setError('');
+    if (!file) return onChange('');
+    if (!['image/jpeg', 'image/png'].includes(file.type)) return setError('Choose a JPG or PNG image.');
+    if (file.size > MAX_COVER_BYTES) return setError('That image is over 2 MB.');
+    const reader = new FileReader();
+    reader.onload = () => onChange(reader.result);
+    reader.readAsDataURL(file);
+  };
+
+  return (
+    <div className="mt-1 flex items-center gap-3">
+      {preview && <img src={preview} alt="Cover preview" className="h-16 w-11 shrink-0 rounded-[6px] object-cover" />}
+      <div className="min-w-0 flex-1">
+        <input
+          type="file"
+          accept="image/jpeg,image/png"
+          onChange={pick}
+          className="w-full text-sm font-normal file:mr-3 file:h-9 file:rounded-[8px] file:border-0 file:bg-bg file:px-3 file:font-bold file:text-text"
+        />
+        {error && <p className="mt-1 text-xs text-danger">{error}</p>}
+      </div>
+    </div>
+  );
+}
+
+function ItemForm({ config, options, initial, current, onSubmit, onCancel, submitLabel }) {
   const [values, setValues] = useState(initial);
   const set = (key) => (e) => setValues((v) => ({ ...v, [key]: e.target.value }));
 
@@ -47,6 +83,12 @@ function ItemForm({ config, options, initial, onSubmit, onCancel, submitLabel })
               <option value="">Choose…</option>
               {options[type].map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
             </select>
+          ) : type === 'file' ? (
+            <CoverInput
+              value={values[key]}
+              current={current?.cover_image}
+              onChange={(dataUrl) => setValues((v) => ({ ...v, [key]: dataUrl }))}
+            />
           ) : type === 'textarea' ? (
             <textarea className={`${input} mt-1 h-24 py-2`} value={values[key] ?? ''} onChange={set(key)} />
           ) : (
@@ -152,6 +194,7 @@ export default function ManageList() {
           config={config}
           options={options}
           initial={form.mode === 'edit' ? editValues(form.item) : empty(config.fields)}
+          current={form.mode === 'edit' ? form.item : null}
           onSubmit={form.mode === 'edit' ? edit(form.item) : push}
           onCancel={() => setForm(null)}
           submitLabel={form.mode === 'edit' ? 'Save' : 'Push'}

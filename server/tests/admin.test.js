@@ -154,3 +154,17 @@ test('removing a genre that comics use → 409, stack unchanged', async () => {
   assert.equal(res.body.error, 'In use by comics');
   assert.deepEqual(stacks.genres.toArray().map((g) => g.id), before);
 });
+
+test('push comic with a cover that is not JPG/PNG → 400, stack unchanged', async () => {
+  const call = await loggedIn();
+  const before = stacks.comics.size();
+  const res = await call('POST', '/admin/comics', { ...comic('Bad cover'), cover: 'data:image/gif;base64,R0lGODlh' });
+  assert.equal(res.status, 400);
+  assert.match(res.body.error, /JPG or PNG/);
+  assert.equal(stacks.comics.size(), before);
+});
+
+test('seeded comics come with a cover path', async () => {
+  const res = await (await fetch(`${base}/comics`)).json();
+  assert.ok(res.every((c) => /^\/uploads\/seed\/[a-z0-9-]+\.jpg$/.test(c.cover_image)));
+});

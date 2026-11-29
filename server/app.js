@@ -2,11 +2,14 @@ import express from 'express';
 import session from 'express-session';
 import { publicRouter } from './routes/public.js';
 import { adminRouter } from './routes/admin.js';
+import { UPLOAD_DIR } from './services/covers.js';
 
 // Express app without listen(), so tests can import it.
 export const app = express();
 
-app.use(express.json());
+// 3 MB: a 2 MB cover grows by a third when sent as base64.
+app.use(express.json({ limit: '3mb' }));
+app.use('/uploads', express.static(UPLOAD_DIR));
 
 // Admin session: httpOnly cookie, ends after 30 minutes without a request.
 app.use(session({

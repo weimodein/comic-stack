@@ -40,5 +40,5 @@ to make it "complete"; the Skip list in each file is there on purpose.
 
 ## Cut to fit 3–4 hours (can come back later)
 
-MySQL (now SQLite) · cover uploads · dashboard (A-02) · animated visualizer (A-12 is a step
+MySQL (now SQLite) · dashboard (A-02) · animated visualizer (A-12 is a step
 list) · genre/category in-use check and duplicate names (A-09, A-13, T-12) · phone filter drawer.

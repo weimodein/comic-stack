@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { coverColor } from '../../components/ComicCard.jsx';
+import Cover from '../../components/Cover.jsx';
 import StackBadge from '../../components/StackBadge.jsx';
 import { useStacks } from '../../context/StackContext.jsx';
 
@@ -58,7 +58,7 @@ export default function ReadingPile() {
           {pile.items.map((c, i) => (
             <li key={c.id}>
               <Link to={`/comics/${c.id}`} className="flex items-center gap-4 rounded-[10px] border border-border p-3 hover:text-accent">
-                <div className="h-16 w-12 shrink-0 rounded-[6px]" style={{ background: coverColor(c.id) }} />
+                <Cover comic={c} className="h-16 w-12 shrink-0 rounded-[6px]" />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[15px] font-bold">{c.title}</div>
                   <div className="text-[13px] text-muted">{c.author}</div>

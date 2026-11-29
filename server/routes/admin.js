@@ -3,6 +3,7 @@ import bcrypt from 'bcrypt';
 import { stacks, change } from '../services/stackStore.js';
 import { findAll, removeById, updateById } from '../services/stackOps.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
+import { saveCover } from '../services/covers.js';
 
 export const adminRouter = Router();
 
@@ -45,6 +46,8 @@ const KINDS = {
         out.release_year = year;
       }
       if (has('description')) out.description = text(body.description) || null;
+      // Optional: a new file replaces the cover; no file keeps the old one.
+      if (body.cover) out.cover_image = saveCover(body.cover);
       return out;
     },
   },

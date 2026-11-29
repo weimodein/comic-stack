@@ -182,7 +182,7 @@ A React single-page app talks to an Express REST API. The API runs every change 
 | Back end  | Node.js 22 LTS or newer, Express 5                                                  |
 | Database  | SQLite via Node's built-in `node:sqlite` (one file: `server/cbis.db`)               |
 | Auth      | `express-session` + `bcrypt`                                                        |
-| Uploads   | Not in this version: covers are pastel blocks (see section 14)                      |
+| Uploads   | Cover sent as a data URL in the JSON body (no upload library), saved to `server/uploads/` |
 | Dev tools | `nodemon`, `dotenv`                                                                 |
 
 **Folder structure**
@@ -424,7 +424,6 @@ Done when: removing #4 of 8 lists 7 steps.
 | Cut                                          | Affects          | Add back later                                           |
 | -------------------------------------------- | ---------------- | -------------------------------------------------------- |
 | MySQL → SQLite                               | §4, §7           | SQL and tables stay the same, so switching back is small |
-| Cover image uploads                          | A-03, §7 Uploads | Pastel blocks instead; about 1 h                         |
 | Dashboard                                    | A-02             | About 30 min                                             |
 | Animated visualizer (Prev / Next / Play)     | A-12             | Plain step list instead; about 1 h                       |
 | Genre/category in-use check, duplicate names | A-09, A-13, T-12 | About 30 min                                             |

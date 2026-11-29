@@ -4,6 +4,10 @@ import { openDb } from '../db/database.js';
 import { loadStack, saveStack } from '../services/persistence.js';
 import { buildStack, removeById } from '../services/stackOps.js';
 import * as store from '../services/stackStore.js';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const names = (s) => s.toArray().map((x) => x.name);
 const positions = (db, table) =>
@@ -162,4 +166,22 @@ test('a failed change() restores the in-memory stack from its snapshot', async (
   }));
   assert.deepEqual(store.stacks.genres.toArray(), snapshot);
   assert.deepEqual(names(loadStack(db, 'genres')), snapshot.map((x) => x.name));
+});
+
+test('cover_image is saved and reloaded; an old comics table gets the column', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'cbis-db-')), 'old.db');
+  const old = new DatabaseSync(file);
+  old.exec(`CREATE TABLE comics (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, author TEXT NOT NULL,
+    publisher TEXT NOT NULL, genre_id INTEGER NOT NULL, category_id INTEGER NOT NULL, release_year INTEGER NOT NULL,
+    description TEXT, stack_position INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))`);
+  old.close();
+
+  const db = openDb(file); // adds cover_image
+  db.exec("INSERT INTO genres (name, stack_position) VALUES ('Action', 1)");
+  db.exec("INSERT INTO categories (name, stack_position) VALUES ('Manga', 1)");
+  const s = buildStack([{ title: 'T', author: 'A', publisher: 'P', genre_id: 1, category_id: 1,
+    release_year: 2020, description: null, cover_image: '/uploads/x.png' }]);
+  saveStack(db, 'comics', s);
+  assert.equal(loadStack(db, 'comics').peek().cover_image, '/uploads/x.png');
+  db.close();
 });

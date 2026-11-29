@@ -1,6 +1,6 @@
 import { useStack } from './useStack.js';
 
-// readingStack: top = next comic to read. Holds { id, title, author }.
+// readingStack: top = next comic to read. Holds { id, title, author, cover_image }.
 export function useReadingPile() {
   const { stack, update, items } = useStack('readingStack');
 
@@ -9,7 +9,7 @@ export function useReadingPile() {
   // No duplicates: a comic already in the pile isn't pushed again.
   const add = (comic) => {
     if (has(comic.id)) return;
-    update((s) => s.push({ id: comic.id, title: comic.title, author: comic.author }));
+    update((s) => s.push({ id: comic.id, title: comic.title, author: comic.author, cover_image: comic.cover_image }));
   };
 
   // Pop the top comic and return it (null when the pile is empty).

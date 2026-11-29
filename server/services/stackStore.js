@@ -22,6 +22,9 @@ const COMICS = [
   ['Spy x Family', 'Tatsuya Endo', 'Shueisha', 'Comedy', 'Manga', 2019],
 ];
 
+// Seed covers live in server/uploads/seed/<slug>.jpg (not in git). A missing file shows the pastel block.
+const seedCover = (title) => `/uploads/seed/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.jpg`;
+
 function seed(name, items) {
   for (const item of items) stacks[name].push(item);
   saveStack(db, name, stacks[name]);
@@ -42,6 +45,7 @@ export async function init(database, seedAdmin) {
       genre_id: idByName('genres', genre) ?? stacks.genres.peek().id,
       category_id: idByName('categories', category) ?? stacks.categories.peek().id,
       description: null,
+      cover_image: seedCover(title),
     })));
   }
   if (stacks.admins.isEmpty() && seedAdmin?.username && seedAdmin?.password) {
