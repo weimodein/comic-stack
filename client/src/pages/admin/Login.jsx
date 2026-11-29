@@ -1,0 +1,50 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { adminApi } from '../../api/client.js';
+import AdminHeader from '../../components/AdminHeader.jsx';
+
+export const input = 'h-11 w-full rounded-[10px] border border-border bg-bg px-3 text-[15px] outline-none focus:border-accent';
+
+export default function Login() {
+  const navigate = useNavigate();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await adminApi.login(username, password);
+      navigate('/admin/comics', { replace: true });
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <AdminHeader />
+      <main className="mx-auto max-w-sm px-4 py-16">
+        <h1 className="text-[28px] font-extrabold tracking-[-1px]">Admin login</h1>
+        <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
+          <label className="text-sm font-bold">
+            Username
+            <input className={`${input} mt-1`} value={username} onChange={(e) => setUsername(e.target.value)} required autoFocus />
+          </label>
+          <label className="text-sm font-bold">
+            Password
+            <input className={`${input} mt-1`} type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          </label>
+          {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+          <button type="submit" disabled={busy} className="mt-2 h-11 rounded-[10px] bg-accent text-sm font-bold text-bg disabled:opacity-40">
+            {busy ? 'Logging in…' : 'Log in'}
+          </button>
+        </form>
+      </main>
+    </>
+  );
+}

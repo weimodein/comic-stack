@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Link, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import AdminRoute from './components/AdminRoute.jsx';
 import NavButtons from './components/NavButtons.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 import { useStacks } from './context/StackContext.jsx';
 import Catalog from './pages/user/Catalog.jsx';
 import ComicDetails from './pages/user/ComicDetails.jsx';
 import ReadingPile from './pages/user/ReadingPile.jsx';
+import Login from './pages/admin/Login.jsx';
+import ManageList from './pages/admin/ManageList.jsx';
 
 // Header search writes ?q= into the catalog URL, so it works from any page.
 function SearchBox() {
@@ -43,33 +46,46 @@ function SearchBox() {
   );
 }
 
-export default function App() {
+// User header: Back/Forward, search, theme, reading pile. Admin pages use AdminHeader instead.
+function UserHeader() {
   const { pile } = useStacks();
   return (
+    <header className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-[18px] sm:flex-nowrap sm:gap-5 sm:px-10">
+      <Link to="/" className="text-xl font-extrabold tracking-[-0.5px]">
+        Stacks<span className="text-accent">.</span>
+      </Link>
+      <div className="mr-auto sm:mr-0">
+        <NavButtons />
+      </div>
+      <SearchBox />
+      <ThemeToggle />
+      <Link
+        to="/pile"
+        className="flex h-11 shrink-0 items-center gap-2 rounded-[10px] bg-text px-4 text-sm font-bold text-bg"
+      >
+        Reading pile
+        {pile.size > 0 && (
+          <span className="rounded-[6px] bg-bg px-1.5 py-px text-xs font-extrabold text-text">{pile.size}</span>
+        )}
+      </Link>
+    </header>
+  );
+}
+
+export default function App() {
+  const { pathname } = useLocation();
+  return (
     <div className="min-h-screen">
-      <header className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-[18px] sm:flex-nowrap sm:gap-5 sm:px-10">
-        <Link to="/" className="text-xl font-extrabold tracking-[-0.5px]">
-          Stacks<span className="text-accent">.</span>
-        </Link>
-        <div className="mr-auto sm:mr-0">
-          <NavButtons />
-        </div>
-        <SearchBox />
-        <ThemeToggle />
-        <Link
-          to="/pile"
-          className="flex h-11 shrink-0 items-center gap-2 rounded-[10px] bg-text px-4 text-sm font-bold text-bg"
-        >
-          Reading pile
-          {pile.size > 0 && (
-            <span className="rounded-[6px] bg-bg px-1.5 py-px text-xs font-extrabold text-text">{pile.size}</span>
-          )}
-        </Link>
-      </header>
+      {!pathname.startsWith('/admin') && <UserHeader />}
       <Routes>
         <Route path="/" element={<Catalog />} />
         <Route path="/comics/:id" element={<ComicDetails />} />
         <Route path="/pile" element={<ReadingPile />} />
+        <Route path="/admin/login" element={<Login />} />
+        <Route path="/admin" element={<AdminRoute />}>
+          <Route index element={<Navigate to="comics" replace />} />
+          <Route path=":kind" element={<ManageList />} />
+        </Route>
       </Routes>
     </div>
   );
