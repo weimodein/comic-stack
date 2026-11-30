@@ -5,6 +5,3 @@ server/*.db
 .DS_Store
 .playwright-mcp
 server/uploads/
-CLAUDE.md
-docs/
-specs/
